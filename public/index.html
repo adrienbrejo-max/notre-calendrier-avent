@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6e2435"><title>Notre calendrier de l'Avent ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<main class="shell">
+  <header class="hero">
+    <div class="eyebrow">✦ DÉCEMBRE 2026 ✦</div>
+    <h1>Notre calendrier<br><em>de l'Avent</em></h1>
+    <p class="subtitle">24 jours, 24 surprises, et mille raisons de sourire. ❤️</p>
+    <div id="countdown" class="countdown"></div>
+  </header>
+
+  <section id="loginPanel" class="panel login-panel">
+    <div class="tiny-heart">♡</div>
+    <h2>Un petit secret entre nous</h2>
+    <p>Entre le mot de passe pour découvrir ton calendrier.</p>
+    <form id="loginForm">
+      <input id="password" type="password" autocomplete="current-password" placeholder="Notre mot de passe" required>
+      <button class="primary" type="submit">Entrer dans notre calendrier <span>→</span></button>
+    </form>
+    <p id="loginError" class="error" aria-live="polite"></p>
+  </section>
+
+  <section id="calendarPanel" hidden>
+    <div class="section-heading">
+      <div><span class="eyebrow">NOTRE PETIT RENDEZ-VOUS</span><h2>Les 24 surprises</h2></div>
+      <button id="logout" class="text-button">Se déconnecter</button>
+    </div>
+    <p class="hint">Une nouvelle surprise se dévoile chaque jour à minuit. Les cases dorées sont prêtes à être ouvertes.</p>
+    <div id="calendar" class="calendar"></div>
+    <p id="adminLink" class="admin-link" hidden><button id="openAdmin" class="text-button">Ouvrir mon espace de création ✦</button></p>
+  </section>
+
+  <section id="adminPanel" class="panel admin-panel" hidden>
+    <div class="section-heading"><div><span class="eyebrow">ESPACE PRIVÉ</span><h2>Préparer les surprises</h2></div><button id="closeAdmin" class="text-button">Retour</button></div>
+    <label>Choisir une case<select id="adminDay"></select></label>
+    <label>Titre<input id="adminTitle" maxlength="160"></label>
+    <label>Type<select id="adminType"><option value="message">Message</option><option value="photo">Photo</option><option value="video">Vidéo</option><option value="music">Musique</option><option value="surprise">Surprise</option><option value="mixed">Mixte</option></select></label>
+    <label>Message / texte<textarea id="adminMessage" rows="5"></textarea></label>
+    <label>Chemin du média privé Supabase<input id="adminMedia" placeholder="ex. photos/photo-jour-1.jpg"></label>
+    <label>Lien externe facultatif<input id="adminUrl" type="url" placeholder="https://..."></label>
+    <button id="saveDay" class="primary">Enregistrer cette case</button><p id="saveStatus" aria-live="polite"></p>
+    <p class="hint">Pour l'instant, les médias privés doivent être ajoutés au stockage Supabase puis leur chemin indiqué ici. Nous configurerons l'ajout de fichiers dans une prochaine étape.</p>
+  </section>
+</main>
+
+<div id="surpriseModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card"><button id="closeModal" class="close" aria-label="Fermer">×</button><div class="tiny-heart">♡</div><div id="modalDay" class="eyebrow"></div><h2 id="modalTitle"></h2><div id="modalBody" class="modal-body"></div></div>
+</div>
+<script src="/app.js" type="module"></script>
+</body></html>
