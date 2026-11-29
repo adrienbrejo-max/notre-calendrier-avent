@@ -4,7 +4,10 @@ export async function handler(event) {
   if (!requireSession(event)) return json(401,{error:"Connexion requise"});
   const db = await supabase();
   const {data,error} = await db.from("advent_days").select("id,day_number,title,message,content_type,media_path,external_url,unlock_at").order("day_number");
-  if (error) return json(500,{error:"Impossible de charger le calendrier"});
+  if (error) {
+  console.error("Erreur Supabase advent_days :", error.message, error.code);
+  return json(500,{error:"Impossible de charger le calendrier"});
+}
   const now = Date.now();
   const visible = [];
   for (const day of data || []) {
